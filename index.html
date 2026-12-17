@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="ParkPulse tracks live ride waits, crowd pressure, and reopenings at Walt Disney World and Disneyland Resort. Six parks, 101 attractions, less refreshing.">
-  <meta property="og:title" content="ParkPulse — Stop refreshing wait times.">
-  <meta property="og:description" content="Live waits and ride alerts for Walt Disney World and Disneyland Resort. Explore six parks and 101 tracked attractions.">
+  <meta name="description" content="ParkPulse tracks live ride waits, crowd pressure, and reopenings at Walt Disney World and Disneyland Resort. Six parks, one dashboard.">
+  <meta property="og:title" content="ParkPulse — Your park at a glance.">
+  <meta property="og:description" content="Live waits and ride alerts for Walt Disney World and Disneyland Resort. Explore six parks across two resorts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://useparkpulse.com/">
   <meta name="twitter:card" content="summary">
-  <title>ParkPulse — Stop refreshing wait times.</title>
+  <title>ParkPulse — Your park at a glance.</title>
   <link rel="icon" href="https://app.useparkpulse.com/assets/icons/icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="https://app.useparkpulse.com/assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://app.useparkpulse.com">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2.2.0">
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -42,11 +42,10 @@
   <main id="top">
     <section class="hero shell">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> ParkPulse 2.1 · Florida + California</div>
-        <h1>Stop refreshing<br><span>wait times.</span></h1>
+        <div class="eyebrow"><span class="live-dot"></span> ParkPulse 2.2 · Florida + California</div>
+        <h1>Your park.<br><span>At a glance.</span></h1>
         <p class="hero-lede">
-          From Walt Disney World to Disneyland Resort, get a clearer picture of the park at a glance,
-          find a ride worth your time, and let ParkPulse watch the waits while you enjoy your day.
+          See live waits across Walt Disney World and Disneyland Resort. Pick your next ride or get a heads-up when a line gets shorter.
         </p>
 
         <div class="hero-actions">
@@ -57,26 +56,19 @@
           <a class="button secondary" href="#features">See what it does</a>
         </div>
 
-        <div class="hero-scope" aria-label="ParkPulse covers two resorts, six parks, and 101 attractions">
-          <span><strong>2</strong> resorts</span><i aria-hidden="true"></i>
-          <span><strong>6</strong> parks</span><i aria-hidden="true"></i>
-          <span><strong>101</strong> attractions</span>
-        </div>
-
         <div class="hero-meta" aria-label="ParkPulse platform support">
           <span>iPhone</span><i></i><span>Android</span><i></i><span>Desktop</span>
         </div>
       </div>
 
-      <div class="app-showcase" aria-label="Interactive example of ParkPulse. Sample wait times, not live data.">
-        <div class="glow-ring" aria-hidden="true"></div>
+      <div class="app-showcase" role="group" aria-label="Interactive ParkPulse demo with sample wait times">
         <div class="phone liquid-glass">
           <div class="phone-top">
             <div class="mini-brand">
               <img src="https://app.useparkpulse.com/assets/icons/icon-192.png" alt="" width="34" height="34">
-              <div><small>Ride watcher</small><b>ParkPulse</b></div>
+              <div><b>ParkPulse</b><small>Interactive demo</small></div>
             </div>
-            <div class="refresh-icon" aria-hidden="true">↻</div>
+            <button type="button" id="previewTheme">Try Light</button>
           </div>
 
           <div class="preview-resort-picker" role="group" aria-label="Choose a resort in this example">
@@ -85,8 +77,9 @@
           </div>
 
           <div class="phone-card hero-mini overview-mini" data-preview-mood="mk">
+            <img class="park-photo" src="https://app.useparkpulse.com/assets/parks/magic-kingdom.jpg" fetchpriority="high" alt="">
             <div class="overview-mini-top"><small data-preview-resort-name>Walt Disney World</small><em>● OPEN</em></div>
-            <strong data-preview-overview-park>Magic Kingdom</strong>
+            <strong aria-live="polite" data-preview-overview-park>Magic Kingdom</strong>
             <div class="overview-mini-stats" role="group" aria-label="Illustrative park overview statistics">
               <div class="overview-mini-stat stat-open"><b><span data-preview-operating-value>30</span><span class="stat-unit" data-preview-operating-total>/35</span></b><small>Operating</small></div>
               <div class="overview-mini-stat stat-wait"><b><span data-preview-median-value>55</span><span class="stat-unit">min</span></b><small>Median live wait</small></div>
@@ -101,13 +94,8 @@
             <button type="button" data-preview-park="ak" aria-pressed="false">🌿 AK</button>
           </div>
 
-          <div class="phone-toolbar" aria-hidden="true">
-            <span data-preview-search>⌕ Search Magic Kingdom</span>
-            <b>Best now</b>
-          </div>
-
           <div class="section-row">
-            <div><small>EXAMPLE WAITS</small><strong data-preview-park-name>Magic Kingdom</strong></div>
+            <strong>Sample waits</strong>
             <span class="crowd-pill" data-preview-crowd>5 · Moderate</span>
           </div>
 
@@ -123,26 +111,8 @@
             <div><small>FANTASYLAND</small><strong>Seven Dwarfs Mine Train</strong><span>Operating</span></div>
             <b>65 <small>min</small></b>
           </div>
-          <p class="preview-disclaimer">Illustrative preview · Not live wait times</p>
-
-          <div class="phone-nav" aria-hidden="true">
-            <span class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></svg><small>Explore</small></span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><small>Watching</small></span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><small>Resorts</small></span>
-            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.02 4.79 L10.25 4.4 L10.17 2.58 L13.83 2.58 L13.75 4.4 L14.98 4.79 L16.13 5.39 L17.37 4.04 L19.96 6.63 L18.61 7.87 L19.21 9.02 L19.6 10.25 L21.42 10.17 L21.42 13.83 L19.6 13.75 L19.21 14.98 L18.61 16.13 L19.96 17.37 L17.37 19.96 L16.13 18.61 L14.98 19.21 L13.75 19.6 L13.83 21.42 L10.17 21.42 L10.25 19.6 L9.02 19.21 L7.87 18.61 L6.63 19.96 L4.04 17.37 L5.39 16.13 L4.79 14.98 L4.4 13.75 L2.58 13.83 L2.58 10.17 L4.4 10.25 L4.79 9.02 L5.39 7.87 L4.04 6.63 L6.63 4.04 L7.87 5.39 Z"/><circle cx="12" cy="12" r="2.85"/></svg><small>Settings</small></span>
-          </div>
         </div>
-
-        <div class="floating-card floating-alert liquid-glass" aria-hidden="true">
-          <span class="bell">●</span>
-          <div><small>EXAMPLE ALERT</small><strong data-preview-alert-name>Space Mountain</strong><p data-preview-alert-text>Wait dropped to 40 min</p></div>
-        </div>
-
-        <div class="floating-card floating-crowd liquid-glass" aria-hidden="true">
-          <small>CROWD TREND</small>
-          <strong>↘ easing</strong>
-          <span data-preview-crowd-park>Magic Kingdom</span>
-        </div>
+        <p class="preview-disclaimer">Try a park or switch themes. Wait times are examples.</p>
       </div>
     </section>
 
@@ -150,11 +120,10 @@
       <div class="section-heading">
         <div>
           <div class="eyebrow">Built for the park day</div>
-          <h2>The useful stuff.<br><span>None of the bloat.</span></h2>
+          <h2>What’s worth<br><span>the wait?</span></h2>
         </div>
         <p>
-          It's the stuff I'd actually want while standing in a park: what's worth riding,
-          how busy it feels, and alerts for the rides I care about. That's basically it.
+          A 40-minute line can be a great deal for one ride and a long afternoon for another. See how today’s waits compare with a typical day.
         </p>
       </div>
 
@@ -202,7 +171,7 @@
         <article class="feature-card liquid-glass">
           <div class="feature-heading"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h5M13 7h7M4 12h9M17 12h3M4 17h3M11 17h9"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><small>YOUR WAY</small></div>
           <h3>Feels at home everywhere.</h3>
-          <p>Use it on your phone, install it as a PWA, or open the wider desktop layout. Pick a theme, one of eight accents, Frosted or Liquid Glass, and call it a day.</p>
+          <p>Choose true black for night rides or a softer light theme for the afternoon. Pick one of eight accents and switch between Frosted and Liquid Glass.</p>
           <div class="feature-preview"><small class="preview-label">EXAMPLE</small><div class="preview-content"><span class="accent-swatches" aria-label="Blue, purple, pink, and green accents"><i></i><i></i><i></i><i></i></span><span class="glass-preview"><b>Frosted</b><b>Liquid</b></span><span class="device-preview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="14" height="11" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="16" y="9" width="6" height="12" rx="1.5"/></svg><span>Phone to desktop</span></span></div></div>
         </article>
 
@@ -210,7 +179,7 @@
           <div class="feature-heading"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg></span><small>TWO RESORTS</small></div>
           <h3>Florida or California. Same app.</h3>
           <p>Explore all six parks, jump between resorts in a tap, and keep favorites and ride watches together without starting over.</p>
-          <div class="feature-preview"><small class="preview-label">NOW IN PARKPULSE 2.0</small><div class="preview-content"><span class="resort-preview-chip">🏰 Walt Disney World</span><span class="resort-preview-chip">🎡 Disneyland Resort</span></div></div>
+          <div class="feature-preview"><small class="preview-label">CHOOSE A RESORT</small><div class="preview-content"><span class="resort-preview-chip">🏰 Walt Disney World</span><span class="resort-preview-chip">🎡 Disneyland Resort</span></div></div>
         </article>
       </div>
     </section>
@@ -288,6 +257,6 @@
     </div>
   </footer>
 
-  <script src="./site.js"></script>
+  <script src="./site.js?v=2.2.0"></script>
 </body>
 </html>

@@ -5,10 +5,20 @@
   const trigger = document.querySelector("#seasonSecretTrigger");
   const OVERRIDE_KEY = "parkpulse.site.seasonOverride";
 
-  // 2.1 compact dashboard preview: illustrative numbers, not a live feed.
-  // No autoplay or network requests; resort/park changes are direct user actions.
+  // Only the photos come from the app. All demo waits are illustrative.
   const preview = document.querySelector(".app-showcase");
   if (preview) {
+    const phone = preview.querySelector(".phone");
+    const theme = preview.querySelector("#previewTheme");
+    theme.addEventListener("click", () => {
+      const light = phone.dataset.mode !== "light";
+      phone.dataset.mode = light ? "light" : "dark";
+      theme.textContent = light ? "Try Dark" : "Try Light";
+    });
+    const photos = {
+      mk: "magic-kingdom", epcot: "epcot", dhs: "hollywood-studios",
+      ak: "animal-kingdom", dl: "disneyland", dca: "california-adventure"
+    };
     const sampleParks = {
       wdw: {
         name: "Walt Disney World",
@@ -65,7 +75,8 @@
         button.setAttribute("aria-pressed", String(active));
       });
       preview.querySelector("[data-preview-resort-name]").textContent = resort.name;
-      preview.querySelector("[data-preview-park-name]").textContent = park.name;
+      preview.querySelector(".park-photo").src =
+        "https://app.useparkpulse.com/assets/parks/" + photos[park.id] + ".jpg";
       preview.querySelector("[data-preview-overview-park]").textContent = park.name;
       preview.querySelector(".overview-mini").dataset.previewMood = park.id;
       // Display clearly illustrative sample data, never real-time park counts.
@@ -77,11 +88,8 @@
       preview.querySelector("[data-preview-median-value]").textContent = String(median);
       preview.querySelector("[data-preview-crowd-value]").textContent = park.crowd.split(" ")[0];
       preview.querySelector("[data-preview-trend]").textContent =
-        park.trend.replace(/building/i,"Growing").replace(/easing/i,"Easing").replace(/steady/i,"Steady");
-      preview.querySelector("[data-preview-search]").textContent = "⌕ Search " + park.name;
+        park.trend.replace(/^[↗↘]/u, "$&\uFE0E").replace(/building/i,"Growing").replace(/easing/i,"Easing").replace(/steady/i,"Steady");
       preview.querySelector("[data-preview-crowd]").textContent = park.crowd;
-      preview.querySelector("[data-preview-crowd-park]").textContent = park.name;
-      preview.querySelector(".floating-crowd > strong").textContent = park.trend;
 
       // The number of park choices differs by resort. Keep them as real
       // buttons for keyboard/touch accessibility, never decorative spans.
@@ -93,6 +101,7 @@
         button.dataset.previewPark = choice.id;
         button.setAttribute("aria-pressed", String(choice.id === park.id));
         button.textContent = choice.label;
+        button.setAttribute("aria-label", choice.name);
         return button;
       }));
       cards.forEach((card, index) => {
@@ -102,9 +111,6 @@
         card.querySelector("div > em, div > span").textContent = description;
         card.querySelector("b").firstChild.nodeValue = wait + " ";
       });
-      preview.querySelector("[data-preview-alert-name]").textContent = park.rides[0][1];
-      preview.querySelector("[data-preview-alert-text]").textContent =
-        "Example: wait dropped to " + park.rides[0][2] + " min";
     };
 
     preview.querySelector(".preview-resort-picker").addEventListener("click", (event) => {
@@ -119,6 +125,7 @@
       if (!sampleParks[selectedResort].parks.some((park) => park.id === id)) return;
       savedPark[selectedResort] = id;
       renderPreview();
+      parkTabs.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     });
     renderPreview();
   }

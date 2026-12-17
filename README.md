@@ -1,11 +1,7 @@
 # ParkPulse Site
 
-Public landing page for [ParkPulse](https://useparkpulse.com) 2.1 — a compact, park-first ride-wait dashboard with live status context, Worth a Look, crowd pressure trends, favorites and ride watches across Walt Disney World and Disneyland Resort (six parks, 101 tracked attractions).
+[ParkPulse](https://www.useparkpulse.com) 2.2 covers six parks across Walt Disney World and Disneyland Resort.
 
-- Landing page: https://useparkpulse.com
-- ParkPulse app: https://app.useparkpulse.com
-- App repository: https://github.com/JamestheGreat1/park-pulse-web
+The static GitHub Pages site uses illustrative waits. Its interactive demo supports both resorts, all six park photos and a Dark/Light switch. Photos and icons come from the [ParkPulse web app](https://app.useparkpulse.com). There are no live ride API requests or notification subscriptions in the demo.
 
-This repository is intentionally static so it can be hosted directly on GitHub Pages.
-
-The phone preview uses illustrative wait data, not a real-time feed. It reflects the ParkPulse 2.1 overview layout without making live availability claims.
+Serve this directory with `python3 -m http.server 8000` to try it locally. Check the park buttons, theme switch, keyboard navigation and narrow screens before publishing. Keep asset paths in sync with the [app repository](https://github.com/JamestheGreat1/park-pulse-web).
