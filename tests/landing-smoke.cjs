@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
   const page = await browser.newPage({ viewport: { width: 1365, height: 920 } });
   const failures = [];
   page.on("pageerror", (error) => failures.push(error.message));
-  // App icon assets are separate from this static-site repo. The preview
+  // Park photos and icons are separate from this static-site repo. The preview
   // must remain interactive even if the external icon CDN is inaccessible.
   await page.route("https://app.useparkpulse.com/**", (route) =>
     route.fulfill({status:200,contentType:"image/png",body:""}));
@@ -14,9 +14,9 @@ const { chromium } = require("playwright");
   try {
     await page.goto("http://127.0.0.1:8767/", { waitUntil: "domcontentloaded" });
     assert.match(await page.title(), /ParkPulse/);
-    assert.equal(await page.locator(".hero-scope span").count(), 3);
-    assert.match(await page.locator(".hero-scope").innerText(), /101 attractions/);
-    assert.match(await page.locator(".preview-disclaimer").innerText(), /not live wait times/i);
+    assert.deepEqual(await page.locator(".hero-meta span").allTextContents(), ["iPhone","Android","Desktop"]);
+    assert.match(await page.locator(".hero .eyebrow").innerText(), /2 resorts · 6 parks/i);
+    assert.match(await page.locator(".preview-disclaimer").innerText(), /waits are examples/i);
 
     // Identical vector geometry to the four real ParkPulse PWA navigation
     // buttons. Font-dependent Unicode placeholders cannot pass this check.
@@ -44,7 +44,7 @@ const { chromium } = require("playwright");
     await selected(resort("wdw"));
     assert.equal(await page.locator("[data-preview-park-tabs] button").count(), 4);
     assert.match(await page.locator("[data-preview-park-name]").innerText(), /Magic Kingdom/);
-    assert.match(await page.locator(".hero .eyebrow").innerText(), /ParkPulse 2.1/i);
+    assert.match(await page.locator(".hero .eyebrow").innerText(), /ParkPulse 2.2/i);
     assert.equal(await page.locator(".overview-mini-stat").count(),3);
     assert.equal(await page.locator("[data-preview-overview-park]").innerText(),"Magic Kingdom");
     assert.equal(await page.locator("[data-preview-operating-value]").innerText(),"30");
@@ -71,7 +71,27 @@ const { chromium } = require("playwright");
     await resort("wdw").click();
     await selected(park("epcot")); // switching resorts remembers last selected park
 
-    for (const width of [320, 375, 390, 430, 768, 1365]) {
+    const theme = page.locator("#previewTheme");
+    for (const [area, photos] of [
+      ["wdw", {mk:"magic-kingdom",epcot:"epcot",dhs:"hollywood-studios",ak:"animal-kingdom"}],
+      ["dlr", {dl:"disneyland",dca:"california-adventure"}]
+    ]) {
+      await resort(area).click();
+      for (const [id, photo] of Object.entries(photos)) {
+        await park(id).press("Enter");
+        await selected(park(id));
+        assert(await park(id).evaluate(el => el === document.activeElement));
+        assert.equal(await page.locator(".park-photo").getAttribute("src"),
+          "https://app.useparkpulse.com/assets/parks/" + photo + ".jpg");
+        await theme.click();
+        assert.equal(await page.locator(".phone").getAttribute("data-mode"),"light");
+        await theme.click();
+        assert.equal(await page.locator(".phone").getAttribute("data-mode"),"dark");
+        await selected(park(id));
+      }
+    }
+
+    for (const width of [320, 375, 390, 430, 768, 1024, 1365]) {
       await page.setViewportSize({width, height:920});
       for (const key of ["wdw","dlr"]) {
         await resort(key).click();
@@ -97,7 +117,7 @@ const { chromium } = require("playwright");
     }
     assert.equal(await page.locator("#seasonalLayer").count(),1,"Keep existing seasonal animations");
     assert.deepEqual(failures, [], "No unhandled client JavaScript errors");
-    console.log("PASS: 2.1 dashboard preview, both resorts, six parks, mobile layout, seasonal layer");
+    console.log("PASS: 2.2 dashboard preview, both resorts, six parks, mobile layout, seasonal layer");
   } finally {
     await browser.close();
   }

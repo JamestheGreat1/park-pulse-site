@@ -754,7 +754,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   font-size:.825rem;min-height:44px;color:inherit;cursor:pointer;
   background:transparent;border:0;border-radius:32px;line-height:1.25;
 }
-.phone #previewTheme,.preview-resort-picker,.park-tabs,.ride-card{
+.phone #previewTheme,.preview-resort-picker,.park-tabs,.ride-card,.phone-nav{
   background:var(--panel);box-shadow:var(--rim);border:1px solid #a5cfff4a;
 }
 .phone #previewTheme{color:var(--accent);padding-inline:15px}
@@ -826,3 +826,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .phone button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-3px}
 }
 @media(forced-colors:active){.phone button[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}}
+
+.phone-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;margin-top:10px;border-radius:32px}
+.phone-nav>span{display:grid;justify-items:center;align-content:center;gap:3px;min-height:51px;color:var(--secondary)}
+.phone-nav svg{width:22px;height:22px}
+.phone-nav small{font-size:.67rem;font-weight:650}
+.phone-nav .active{background:#428fff47;border-radius:26px;color:var(--ink);box-shadow:var(--rim)}

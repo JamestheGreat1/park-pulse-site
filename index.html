@@ -42,7 +42,7 @@
   <main id="top">
     <section class="hero shell">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> ParkPulse 2.2 · Florida + California</div>
+        <div class="eyebrow"><span class="live-dot"></span> ParkPulse 2.2 · 2 resorts · 6 parks</div>
         <h1>Your park.<br><span>At a glance.</span></h1>
         <p class="hero-lede">
           See live waits across Walt Disney World and Disneyland Resort. Pick your next ride or get a heads-up when a line gets shorter.
@@ -79,7 +79,7 @@
           <div class="phone-card hero-mini overview-mini" data-preview-mood="mk">
             <img class="park-photo" src="https://app.useparkpulse.com/assets/parks/magic-kingdom.jpg" fetchpriority="high" alt="">
             <div class="overview-mini-top"><small data-preview-resort-name>Walt Disney World</small><em>● OPEN</em></div>
-            <strong aria-live="polite" data-preview-overview-park>Magic Kingdom</strong>
+            <strong aria-live="polite" data-preview-overview-park data-preview-park-name>Magic Kingdom</strong>
             <div class="overview-mini-stats" role="group" aria-label="Illustrative park overview statistics">
               <div class="overview-mini-stat stat-open"><b><span data-preview-operating-value>30</span><span class="stat-unit" data-preview-operating-total>/35</span></b><small>Operating</small></div>
               <div class="overview-mini-stat stat-wait"><b><span data-preview-median-value>55</span><span class="stat-unit">min</span></b><small>Median live wait</small></div>
@@ -111,8 +111,14 @@
             <div><small>FANTASYLAND</small><strong>Seven Dwarfs Mine Train</strong><span>Operating</span></div>
             <b>65 <small>min</small></b>
           </div>
+          <div class="phone-nav" aria-hidden="true">
+            <span class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></svg><small>Explore</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><small>Watching</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><small>Resorts</small></span>
+            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.02 4.79 L10.25 4.4 L10.17 2.58 L13.83 2.58 L13.75 4.4 L14.98 4.79 L16.13 5.39 L17.37 4.04 L19.96 6.63 L18.61 7.87 L19.21 9.02 L19.6 10.25 L21.42 10.17 L21.42 13.83 L19.6 13.75 L19.21 14.98 L18.61 16.13 L19.96 17.37 L17.37 19.96 L16.13 18.61 L14.98 19.21 L13.75 19.6 L13.83 21.42 L10.17 21.42 L10.25 19.6 L9.02 19.21 L7.87 18.61 L6.63 19.96 L4.04 17.37 L5.39 16.13 L4.79 14.98 L4.4 13.75 L2.58 13.83 L2.58 10.17 L4.4 10.25 L4.79 9.02 L5.39 7.87 L4.04 6.63 L6.63 4.04 L7.87 5.39 Z"/><circle cx="12" cy="12" r="2.85"/></svg><small>Settings</small></span>
+          </div>
         </div>
-        <p class="preview-disclaimer">Try a park or switch themes. Wait times are examples.</p>
+        <p class="preview-disclaimer">Try a park or switch themes. All waits are examples.</p>
       </div>
     </section>
 
@@ -211,7 +217,7 @@
           <p>Close it. ParkPulse keeps checking in the background and buzzes you if the timing gets better.</p>
           <div class="step-notification">
             <small class="preview-label">EXAMPLE ALERT</small>
-            <strong>Space Mountain · 40 min</strong>
+            <strong data-preview-alert-name>Space Mountain · 40 min</strong>
             <span>Below your target</span>
           </div>
         </article>

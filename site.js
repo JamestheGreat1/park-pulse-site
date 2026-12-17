@@ -104,6 +104,8 @@
         button.setAttribute("aria-label", choice.name);
         return button;
       }));
+      document.querySelector("[data-preview-alert-name]").textContent =
+        park.rides[0][1] + " · " + park.rides[0][2] + " min";
       cards.forEach((card, index) => {
         const [land, name, wait, description] = park.rides[index];
         card.querySelector("div > small").textContent = land;
