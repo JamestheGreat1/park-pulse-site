@@ -423,8 +423,59 @@
     return switcher;
   };
 
+  const desktopSnow = matchMedia("(min-width:60rem) and (prefers-reduced-motion:no-preference)");
+  let stopSnow;
+  function syncDesktopSnow() {
+    if (!layer || !desktopSnow.matches || root.dataset.season !== "christmas") {
+      stopSnow?.();
+      return;
+    }
+    if (stopSnow || !window.Worker || !window.OffscreenCanvas ||
+        !HTMLCanvasElement.prototype.transferControlToOffscreen) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "desktop-snow";
+    let worker;
+    const dimensions = () => ({ width: innerWidth, height: innerHeight, hidden: document.hidden });
+    const resize = () => worker.postMessage(dimensions());
+    const cleanup = () => {
+      if (stopSnow !== cleanup) return;
+      worker?.terminate();
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", resize);
+      canvas.remove();
+      layer.classList.remove("snow-ready");
+      stopSnow = undefined;
+    };
+    stopSnow = cleanup;
+    try {
+      worker = new Worker("./snow.js?v=2.2.7");
+      worker.onerror = cleanup;
+      worker.onmessage = ({ data }) => {
+        if (data !== "ready" || stopSnow !== cleanup) return;
+        if (!canvas.isConnected) layer.append(canvas);
+        layer.classList.add("snow-ready");
+      };
+      const surface = canvas.transferControlToOffscreen();
+      // Read the inline seed values once so CSS and canvas use the same snowfall.
+      const flakes = Array.from(layer.querySelectorAll(".seasonal-particle"), ({ style }) => {
+        const value = key => parseFloat(style.getPropertyValue(key));
+        return { x: value("--left") / 100, top: value("--top") / 100,
+          size: value("--size"), duration: value("--duration") * 1000,
+          offset: -value("--delay") * 1000 };
+      });
+      worker.postMessage({ ...dimensions(), flakes, canvas: surface }, [surface]);
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", resize);
+    } catch {
+      cleanup();
+    }
+  }
+  desktopSnow.addEventListener?.("change", syncDesktopSnow);
+
   const applySeason = () => {
     root.dataset.season = currentSeason();
+    syncDesktopSnow();
     syncFireworkEmitter();
   };
 
